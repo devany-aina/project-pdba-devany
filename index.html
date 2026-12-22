@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Simulator Proyeksi Emisi CO2e Sektor Industri Berbasis PDBA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --forest: #354024;
+      --umber: #4C3D19;
+      --olive: #889063;
+      --sand: #CFBB99;
+      --cream: #E5D7C4;
+      --paper: #EFE6D8;
+      --ink: #232818;
+      --muted: #5A533D;
+      --border: rgba(53, 64, 36, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Tenor Sans', 'Segoe UI', sans-serif;
+      line-height: 1.65;
+    }
+
+    .font-display {
+      font-family: 'Elegern', 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    header {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 2.75rem 1.5rem 2.25rem;
+      border-bottom: 4px solid var(--umber);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--sand);
+      margin-bottom: 0.55rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1.12;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      max-width: 820px;
+      color: var(--paper);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    main {
+      padding: 2rem 1.5rem 4rem;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    section.card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: 1.65rem;
+      color: var(--forest);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      margin: 0.9rem 0 0.35rem;
+      font-size: 1.2rem;
+      color: var(--umber);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .subbox {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+    }
+
+    .formula-box {
+      background: var(--paper);
+      border-left: 4px solid var(--umber);
+      padding: 0.7rem 0.9rem;
+      border-radius: 6px;
+      margin: 0.55rem 0;
+      overflow-x: auto;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .control {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--forest);
+      margin-bottom: 0.35rem;
+    }
+
+    .control input[type="number"],
+    .control select {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--umber);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .control input[type="range"] {
+      width: 100%;
+      accent-color: var(--forest);
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .status-msg {
+      color: var(--umber);
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+      min-height: 1.2em;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .kpi {
+      background: var(--forest);
+      color: var(--cream);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    .kpi.umber { background: var(--umber); }
+    .kpi.olive { background: var(--olive); color: var(--ink); }
+    .kpi.sand { background: var(--sand); color: var(--ink); }
+
+    .kpi span {
+      display: block;
+      font-size: 0.78rem;
+      opacity: 0.92;
+    }
+
+    .kpi strong {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .kpi small {
+      display: block;
+      font-size: 0.8rem;
+      margin-top: 0.2rem;
+    }
+
+    .chart-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    canvas {
+      width: 100%;
+      height: 390px;
+      display: block;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 16px;
+      height: 4px;
+      vertical-align: middle;
+      margin-right: 0.4rem;
+    }
+
+    .table-wrap {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: auto;
+      max-height: 320px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--forest);
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .actions {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    button {
+      background: var(--forest);
+      color: var(--cream);
+      border: 1px solid var(--forest);
+      border-radius: 8px;
+      padding: 0.55rem 1.05rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: var(--umber);
+      border-color: var(--umber);
+    }
+
+    button.ghost {
+      background: var(--cream);
+      color: var(--forest);
+      border-color: var(--umber);
+    }
+
+    button:hover { opacity: 0.92; }
+
+    .steps-panel {
+      margin-top: 1rem;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.3rem;
+      display: none;
+    }
+
+    .steps-panel.open { display: block; }
+
+    .step-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.94rem;
+    }
+
+    .step-item:last-child { border-bottom: none; }
+
+    ul.refs {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+    }
+
+    ul.refs li { margin-bottom: 0.45rem; }
+
+    a { color: var(--umber); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="eyebrow">Persamaan Diferensial Biasa &amp; Aplikasinya · Devany Aina Artanti (2507112)</div>
+      <h1 class="font-display">Simulator Proyeksi Emisi CO<sub>2</sub>e Sektor Industri Berbasis PDBA</h1>
+      <p class="subtitle">
+        Membangun model persamaan diferensial, menyelesaikannya, lalu menghitung emisi kumulatif untuk empat skenario (BAU, Ekspansi, Mitigasi Bertahap, dan Mitigasi Mendadak/Laplace) dengan kontrol parameter acuan, kebijakan, dan kapasitas logistik. Catatan: hanya demonstrasi matematika untuk kuliah PDBA.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Konsep PDBA -->
+    <section class="card">
+      <h2 class="font-display">1. Konsep dan Materi PDBA</h2>
+      <div class="grid-4">
+        <div class="subbox">
+          <h3>Masalah Nilai Awal</h3>
+          PD menyatakan laju perubahan. Syarat awal \(E(t_0) = E_0\) memilih satu solusi dari keluarga solusi.
+        </div>
+        <div class="subbox">
+          <h3>PD Peubah Terpisah</h3>
+          <div class="formula-box">\(\frac{dE}{dt} = rE \implies E = a e^{rt}\)</div>
+          Peubah \(E\) dan \(t\) dipisahkan ke dua ruas. Dipakai untuk tren tanpa kebijakan.
+        </div>
+        <div class="subbox">
+          <h3>PD Linear Orde Satu</h3>
+          <div class="formula-box">\(E' + P(t)E = Q(t),\; \mu = e^{\int P\,dt}\)</div>
+          Kalikan faktor integrasi \(\mu\) sehingga \((\mu E)' = \mu Q\), lalu integralkan.
+        </div>
+        <div class="subbox">
+          <h3>Transformasi Laplace</h3>
+          <div class="formula-box">\(\mathcal{L}\{E'\} = sY - E(0)\)</div>
+          Cocok untuk kebijakan aktif mendadak dengan \(u(t-\tau)\) dan \(\delta(t-\tau)\).
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Membangun Model -->
+    <section class="card">
+      <h2 class="font-display">2. Membangun Model</h2>
+      <div class="grid-2">
+        <div class="subbox">
+          <p><b>\(E(t)\)</b>: laju emisi (MtCO₂e/tahun), dengan acuan historis \(t_{\text{ref}} = 2023\), \(E_{\text{ref}} = 165{,}44\) (atau hasil regresi data 2019–2023).</p>
+          <p><b>BAU (PDBA Linear):</b> \(E' = rE\).</p> 
+	  <p><b>Ekspansi:</b> mulai 2024 laju bertambah \(g\), \(E' = (r+g)E\).</p>
+          <p><b>Mitigasi Bertahap:</b> sejak \(\tau\), ditarik menuju target \((1-m)B(t)\):</p>
+            <span class="formula-box">\(E' = rE - k\big[E - (1-m)B\big],\quad E(\tau) = B(\tau)\)</span>
+          </p>
+        </div>
+        <div class="subbox">
+          <p><b>Mitigasi Mendadak (Laplace):</b> turun langsung sebesar \(m\) di \(\tau\):</p>
+            <span class="formula-box">\(E' - rE = -m a e^{rt}\delta(t-\tau) \implies E = a e^{rt}\big[1 - m\,u(t-\tau)\big]\)</span>
+          </p>
+          <p><b>Mode Logistik / Bernoulli (opsional):</b> \(E' = r_{\text{eff}} E\left(1 - \frac{E}{K}\right)\) untuk uji sensitivitas kapasitas jenuh \(K\).</p>
+          <p><b>Akumulasi:</b> \(C'(t) = E(t) \implies C = \int E\,dt\).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Simulator -->
+    <section class="card">
+      <h2 class="font-display">3. Simulator Interaktif</h2>
+
+      <div class="controls-grid">
+        <div class="control">
+          <label for="refYear"><span>Tahun Acuan (t<sub>ref</sub>)</span><strong id="lblRefYear">2023</strong></label>
+          <input type="number" id="refYear" value="2023" min="1950" max="2100" />
+        </div>
+        <div class="control">
+          <label for="refEmission"><span>Emisi Acuan E<sub>ref</sub> (Mt)</span><strong id="lblRefE">165.44</strong></label>
+          <input type="number" id="refEmission" value="165.44" min="0.1" max="10000" step="0.01" />
+        </div>
+        <div class="control">
+          <label for="capacityK"><span>Kapasitas Logistik K (Mt)</span><strong id="lblK">420.0</strong></label>
+          <input type="number" id="capacityK" value="420" min="1" max="20000" step="1" />
+        </div>
+        <div class="control">
+          <label for="y1"><span>Tahun Awal (t<sub>1</sub>)</span><strong id="lblY1">2026</strong></label>
+          <input type="number" id="y1" value="2026" min="2019" max="2300" />
+        </div>
+        <div class="control">
+          <label for="y2"><span>Tahun Akhir (t<sub>2</sub>)</span><strong id="lblY2">2030</strong></label>
+          <input type="number" id="y2" value="2030" min="2019" max="2300" />
+        </div>
+        <div class="control">
+          <label for="T"><span>Kebijakan Mulai 1 Jan</span><strong id="lblT">2027</strong></label>
+          <input type="number" id="T" value="2027" min="2024" max="2300" />
+        </div>
+        <div class="control">
+          <label for="m"><span>Pemangkasan m</span><strong id="mv">10,00%</strong></label>
+          <input type="range" id="m" min="0" max="60" step="0.01" value="10" />
+        </div>
+        <div class="control">
+          <label for="k"><span>Kecepatan k</span><strong id="kv">0,40/thn</strong></label>
+          <input type="range" id="k" min="0.05" max="3" step="0.05" value="0.4" />
+        </div>
+        <div class="control">
+          <label for="g"><span>Ekspansi g</span><strong id="gv">2,0%/thn</strong></label>
+          <input type="range" id="g" min="0" max="8" step="0.1" value="2" />
+        </div>
+        <div class="control">
+          <label for="r"><span>Laju Tren r</span><strong id="rv">3,492%/thn</strong></label>
+          <input type="range" id="r" min="-1" max="8" step="0.001" value="3.492" />
+        </div>
+        <div class="control">
+          <label for="delta"><span>Reduksi PDBA &delta;</span><strong id="dv">2,50%/thn</strong></label>
+          <input type="range" id="delta" min="0" max="12" step="0.1" value="2.5" />
+        </div>
+        <div class="control">
+          <label for="mode"><span>Tampilan Grafik &amp; Tabel</span><strong id="lblMode">Per Tahun</strong></label>
+          <select id="mode">
+            <option value="rate">Emisi per tahun</option>
+            <option value="cum">Akumulasi sejak tahun awal</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="modelEngine"><span>Mesin Skenario</span><strong id="lblEngine">4 Skenario</strong></label>
+          <select id="modelEngine">
+            <option value="four">4 Skenario (BAU, Ekspansi, Bertahap, Laplace)</option>
+            <option value="logistic">Logistik / Bernoulli (Kapasitas K)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="preset-bar">
+        <span>Acuan \(m\): 10% (ENDC IPPU tanpa syarat) · 31,89% (target seluruh ekonomi).</span>
+        <button type="button" class="ghost" id="p10">m = 10%</button>
+        <button type="button" class="ghost" id="p32">m = 31,89%</button>
+        <button type="button" class="secondary" id="reset">Kembalikan nilai awal</button>
+      </div>
+
+      <div id="warn" class="status-msg" role="status"></div>
+
+      <div class="kpis" id="res"></div>
+
+      <div class="chart-wrap">
+        <canvas id="ch" width="1060" height="390"></canvas>
+        <div class="legend">
+          <span><i style="background:#354024"></i>BAU</span>
+          <span><i style="background:#4C3D19"></i>Ekspansi / Pembanding</span>
+          <span><i style="background:#889063"></i>Mitigasi bertahap</span>
+          <span><i style="background:#a5702f"></i>Mitigasi mendadak (Laplace)</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tbl"></table>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btn" aria-expanded="false">Tampilkan langkah perhitungan</button>
+      </div>
+      <div class="steps-panel" id="steps"></div>
+    </section>
+
+    <!-- 4. Sumber -->
+    <section class="card">
+      <h2 class="font-display">4. Sumber</h2>
+      <ul class="refs">
+        <li>S. L. Ross, <i>Introduction to Ordinary Differential Equations</i>, ed. 4, Wiley, 1989: §1.3, §2.2, §2.3, §3.3, §9.1, §9.4.</li>
+        <li>Artanti dkk., <i>Analysis of CO₂e Emission Trends and Projections for the Industrial Sector…</i> (naskah <i>project</i> mata kuliah Kalkulus II kelompok 10; data acuan Climate Watch / WRI).</li>
+        <li><a href="https://unfccc.int/sites/default/files/NDC/2022-09/23.09.2022_Enhanced%2520NDC%2520Indonesia.pdf">Enhanced NDC Indonesia, 2022</a>.</li>
+        <li><a href="https://databoks.katadata.co.id/en/environment/statistics/03f49f31fea919b/indonesias-largest-carbon-emission-reduction-targets-in-the-forestry-and-energy-sectors">Databoks: rincian target sektoral ENDC</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const D = [150.15, 144.87, 148.82, 157.37, 171.55], X = [-4, -3, -2, -1, 0];
+    const mean = v => v.reduce((s, x) => s + x, 0) / v.length;
+    function ols(y) {
+      const xb = mean(X), yb = mean(y), s = X.reduce((q, x, i) => q + (x - xb) * (y[i] - yb), 0) / 10;
+      return [s, yb - s * xb];
+    }
+    const [r0, l0] = ols(D.map(Math.log)), aReg = Math.exp(l0), [ls, lc] = ols(D);
+    const $ = id => document.getElementById(id);
+    const f = (v, d = 1) => v.toLocaleString('id-ID', { maximumFractionDigits: d, minimumFractionDigits: d });
+    const G = (c, x, y) => Math.abs(c) < 1e-9 ? y - x : (Math.exp(c * y) - Math.exp(c * x)) / c;
+
+    $('r').value = (r0 * 100).toFixed(3);
+
+    function renderMath(target = document.body) {
+      if (typeof window.renderMathInElement !== 'function') return;
+      window.renderMathInElement(target, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        throwOnError: false
+      });
+    }
+
+    let P, E0, REF_T;
+
+    function bau(x, y) { return E0 * G(P.r, x, y); }
+    function exp(x, y) {
+      const c = 0.5;
+      let s = 0;
+      if (x < c) s += bau(x, Math.min(y, c));
+      if (y > c) s += E0 * Math.exp(-P.g * c) * G(P.r + P.g, Math.max(x, c), y);
+      return s;
+    }
+    function mit(x, y) {
+      const t = P.tau;
+      let s = 0;
+      if (x < t) s += bau(x, Math.min(y, t));
+      if (y > t) {
+        const u = Math.max(x, t);
+        s += (1 - P.m) * bau(u, y) + P.m * E0 * Math.exp(P.k * t) * G(P.r - P.k, u, y);
+      }
+      return s;
+    }
+    function lap(x, y) {
+      const t = P.tau;
+      let s = 0;
+      if (x < t) s += bau(x, Math.min(y, t));
+      if (y > t) s += (1 - P.m) * bau(Math.max(x, t), y);
+      return s;
+    }
+
+    function logisticRate(year, withPolicy, policyYear) {
+      let e = E0;
+      const step = 0.25;
+      const nSteps = Math.max(1, Math.ceil(Math.abs(year - REF_T) / step));
+      const h = (year - REF_T) / nSteps;
+      let curT = REF_T;
+      const rateAt = t => (withPolicy && t >= policyYear ? (P.r - P.delta) : P.r);
+      const deriv = (t, val) => rateAt(t) * val * (1 - val / P.K);
+      for (let i = 0; i < nSteps; i++) {
+        const k1 = deriv(curT, e);
+        const k2 = deriv(curT + h / 2, e + (h * k1) / 2);
+        const k3 = deriv(curT + h / 2, e + (h * k2) / 2);
+        const k4 = deriv(curT + h, e + h * k3);
+        e = Math.max(0, e + (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4));
+        curT += h;
+      }
+      return e;
+    }
+
+    function simpson(fn, a, b, n = 200) {
+      if (n % 2 === 1) n++;
+      const h = (b - a) / n;
+      let s = fn(a) + fn(b);
+      for (let i = 1; i < n; i++) s += (i % 2 === 0 ? 2 : 4) * fn(a + i * h);
+      return (s * h) / 3;
+    }
+
+    function draw() {
+      const year = (id, d, lo) => Math.min(2300, Math.max(lo, Math.round(+$(id).value) || d));
+      let y1 = year('y1', 2026, 2019), y2 = year('y2', 2030, 2019), T = year('T', 2027, 2024);
+      REF_T = parseInt($('refYear').value, 10) || 2023;
+      E0 = parseFloat($('refEmission').value);
+      let K = parseFloat($('capacityK').value);
+      const w = [];
+
+      if (Number.isNaN(E0) || E0 <= 0) { E0 = 165.44; w.push('E_ref disesuaikan ke 165,44 Mt.'); }
+      if (Number.isNaN(K) || K <= E0) { K = Math.max(E0 * 1.5, 420); w.push('Kapasitas K otomatis dinaikkan agar > E_ref.'); }
+      if (y2 < y1) { w.push('Tahun akhir < tahun awal; ditukar.'); [y1, y2] = [y2, y1]; }
+      if (+$('T').value < 2024) w.push('Kebijakan paling awal 2024.');
+      if (T > y2) w.push('Kebijakan mulai setelah periode.');
+      if (y2 > 2033) w.push('Ekstrapolasi melewati 2033 bersifat ilustrasi.');
+      $('warn').textContent = w.join(' ');
+
+      P = {
+        r: $('r').value / 100,
+        m: $('m').value / 100,
+        k: +$('k').value,
+        g: $('g').value / 100,
+        delta: $('delta').value / 100,
+        K,
+        tau: T - 2023.5
+      };
+
+      $('lblRefYear').textContent = REF_T;
+      $('lblRefE').textContent = E0.toFixed(2);
+      $('lblK').textContent = K.toFixed(1);
+      $('lblY1').textContent = y1;
+      $('lblY2').textContent = y2;
+      $('lblT').textContent = T;
+      $('mv').textContent = f(P.m * 100, 2) + '%';
+      $('kv').textContent = f(P.k, 2) + '/thn';
+      $('gv').textContent = f(P.g * 100, 1) + '%/thn';
+      $('rv').textContent = f(P.r * 100, 3) + '%/thn';
+      $('dv').textContent = f(P.delta * 100, 2) + '%/thn';
+      $('lblMode').textContent = $('mode').value === 'cum' ? 'Akumulasi' : 'Per Tahun';
+      $('lblEngine').textContent = $('modelEngine').value === 'logistic' ? 'Logistik K' : '4 Skenario';
+
+      const n = y2 - y1 + 1;
+      const engine = $('modelEngine').value;
+      let names, series, cumTotals;
+
+      if (engine === 'logistic') {
+        names = ['BAU Logistik', 'Mitigasi δ (Logistik)', 'BAU Linear', 'PDBA δ Linear'];
+        const fBauLog = yr => logisticRate(yr, false, T);
+        const fMitLog = yr => logisticRate(yr, true, T);
+        const fBauLin = yr => E0 * Math.exp(P.r * (yr - REF_T));
+        const fMitLin = yr => yr < T ? fBauLin(yr) : fBauLin(T) * Math.exp((P.r - P.delta) * (yr - T));
+        const fns = [fBauLog, fMitLog, fBauLin, fMitLin];
+        series = fns.map(fn => Array.from({ length: n }, (_, i) => simpson(fn, y1 + i - 0.5, y1 + i + 0.5, 40)));
+        cumTotals = fns.map(fn => simpson(fn, y1 - 0.5, y2 + 0.5, 240));
+      } else {
+        names = ['BAU', 'Ekspansi', 'Mitigasi bertahap', 'Mitigasi mendadak'];
+        const F = [bau, exp, mit, lap];
+        series = F.map(fn => Array.from({ length: n }, (_, i) => fn(y1 + i - 2023.5, y1 + i - 2022.5)));
+        const x = y1 - 2023.5, y = y2 - 2022.5;
+        cumTotals = F.map(fn => fn(x, y));
+      }
+
+      const cum = $('mode').value === 'cum';
+      const plotted = series.map(s => {
+        const arr = [...s];
+        if (cum) arr.forEach((v, i) => { if (i) arr[i] += arr[i - 1]; });
+        return arr;
+      });
+
+      // KPI Cards
+      $('res').innerHTML = names.map((label, i) => {
+        const diff = cumTotals[i] - cumTotals[0];
+        const cls = ['kpi', 'kpi umber', 'kpi olive', 'kpi sand'][i];
+        return `<div class="${cls}"><span>${label}</span><strong>${f(cumTotals[i])} Mt</strong><small>${i ? `Selisih BAU: ${diff >= 0 ? '+' : ''}${f(diff)} Mt` : 'Acuan kumulatif'}</small></div>`;
+      }).join('');
+
+      // Canvas Chart
+      const canvas = $('ch');
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width, H = rect.height;
+      const pad = { top: 26, right: 24, bottom: 44, left: 68 };
+      const pW = W - pad.left - pad.right, pH = H - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, W, H);
+
+      const maxV = Math.max(...plotted.flat(), 1) * 1.1;
+      const px = i => n === 1 ? pad.left + pW / 2 : pad.left + (i * pW) / (n - 1);
+      const py = v => pad.top + pH - (v / maxV) * pH;
+
+      ctx.strokeStyle = 'rgba(53,64,36,0.16)';
+      ctx.fillStyle = '#354024';
+      ctx.font = '12px Tenor Sans, sans-serif';
+      for (let g = 0; g <= 4; g++) {
+        const v = (maxV * g) / 4;
+        const yPos = py(v);
+        ctx.beginPath(); ctx.moveTo(pad.left, yPos); ctx.lineTo(W - pad.right, yPos); ctx.stroke();
+        ctx.fillText(f(v, 0), 8, yPos + 4);
+      }
+
+      const colors = ['#354024', '#4C3D19', '#889063', '#a5702f'];
+      const dashes = [[], [12, 6], [3, 4], [10, 4, 2, 4]];
+      plotted.forEach((arr, j) => {
+        ctx.save();
+        ctx.setLineDash(dashes[j]);
+        ctx.strokeStyle = colors[j];
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        arr.forEach((v, i) => { if (i === 0) ctx.moveTo(px(i), py(v)); else ctx.lineTo(px(i), py(v)); });
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      if (T >= y1 && T <= y2) {
+        const q = px(T - y1);
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = '#4C3D19';
+        ctx.beginPath(); ctx.moveTo(q, pad.top); ctx.lineTo(q, pad.top + pH); ctx.stroke();
+        ctx.restore();
+        ctx.fillText(`Kebijakan ${T}`, Math.min(q + 6, W - 110), pad.top + 14);
+      }
+      ctx.fillText(`${y1}`, pad.left, H - 14);
+      ctx.fillText(`${y2}`, W - pad.right - 34, H - 14);
+
+      // Table
+      $('tbl').innerHTML = '<tr><th>Tahun</th>' + names.map(v => `<th>${v}</th>`).join('') + '</tr>' +
+        plotted[0].map((_, i) => `<tr><td>${y1 + i}</td>${plotted.map(s => `<td>${f(s[i])}</td>`).join('')}</tr>`).join('');
+
+      // Steps
+      const x = y1 - 2023.5, y = y2 - 2022.5, t = P.tau, u = Math.max(x, t);
+      const lin = lc * (y - x) + ls * (y * y - x * x) / 2;
+      let steps = `
+        <div class="step-item"><b>1. Parameter &amp; Acuan:</b> Regresi data 2019–2023 memberi \\(a_{\\text{reg}} = ${f(aReg, 2)}\\), \\(r_0 = ${f(r0, 5)}\\). Aktif: \\(E_{\\text{ref}} = ${f(E0, 2)}\\) di \\(t_{\\text{ref}} = ${REF_T}\\), \\(K = ${f(K, 1)}\\).</div>
+        <div class="step-item"><b>2. Batas Integral:</b> \\(t_1 = ${f(x)}\\), \\(t_2 = ${f(y)}\\), \\(\\tau = ${f(t)}\\).</div>
+        <div class="step-item"><b>3. BAU &amp; Ekspansi:</b> \\(C_{\\text{BAU}} = ${f(cumTotals[0], 3)}\\) Mt; pembanding tren linear \\(C_{\\text{lin}} = ${f(lin, 1)}\\) Mt.</div>
+        <div class="step-item"><b>4. Mitigasi Bertahap / Laplace:</b> \\(E'+(k-r)E = k(1-m)B\\) serta invers Laplace \\(E = a e^{rt}[1-m\\,u(t-\\tau)]\\) menghasilkan \\(C_3 = ${f(cumTotals[2], 3)}\\) Mt dan \\(C_4 = ${f(cumTotals[3], 3)}\\) Mt.</div>
+      `;
+      if (engine === 'four' && y > t) {
+        const before = x < t ? bau(x, t) : 0;
+        const i1 = (1 - P.m) * bau(u, y);
+        const i2 = P.m * E0 * Math.exp(P.k * t) * G(P.r - P.k, u, y);
+        steps += `<div class="step-item"><b>5. Dekomposisi Bertahap:</b> Sebelum kebijakan = ${f(before, 3)}, \\(\\int(1-m)B = ${f(i1, 3)}\\), \\(\\int c e^{(r-k)t} = ${f(i2, 3)}\\).</div>`;
+      }
+      $('steps').innerHTML = steps;
+      renderMath($('steps'));
+    }
+
+    $('mode').onchange = draw;
+    $('modelEngine').onchange = draw;
+    $('reset').onclick = () => {
+      $('refYear').value = 2023; $('refEmission').value = 165.44; $('capacityK').value = 420;
+      $('y1').value = 2026; $('y2').value = 2030; $('T').value = 2027;
+      $('m').value = 10; $('k').value = 0.4; $('g').value = 2; $('delta').value = 2.5;
+      $('r').value = (r0 * 100).toFixed(3); $('mode').value = 'rate'; $('modelEngine').value = 'four';
+      draw();
+    };
+    document.querySelectorAll('input').forEach(i => i.addEventListener(i.type === 'range' ? 'input' : 'change', draw));
+    $('p10').onclick = () => { $('m').value = 10; draw(); };
+    $('p32').onclick = () => { $('m').value = 31.89; draw(); };
+    $('btn').onclick = () => {
+      const open = $('steps').classList.toggle('open');
+      $('btn').textContent = (open ? 'Sembunyikan' : 'Tampilkan') + ' langkah perhitungan';
+      $('btn').setAttribute('aria-expanded', open);
+      if (open) renderMath($('steps'));
+    };
+    window.addEventListener('resize', draw);
+    window.addEventListener('load', () => { draw(); renderMath(); });
+    draw();
+  </script>
+</body>
+</html>
